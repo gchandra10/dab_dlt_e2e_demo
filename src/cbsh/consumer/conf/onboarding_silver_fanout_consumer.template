@@ -1,0 +1,30 @@
+[
+  {
+      "data_flow_id": "0010",
+      "data_flow_group": "my_consumer",
+      "bronze_database_dev": "{{dev_catalog_name}}.{{consumer_schema_name}}",
+      "bronze_database_prod": "{{prod_catalog_name}}.{{consumer_schema_name}}",
+      "bronze_table": "consumer_bronze",
+      
+      "silver_database_dev": "{{dev_catalog_name}}.{{consumer_schema_name}}",
+      "silver_database_prod": "{{prod_catalog_name}}.{{consumer_schema_name}}",
+      "silver_table": "consumer_silver_sal_below_50K",
+      
+      "silver_transformation_json_dev": "/Volumes/{{dev_catalog_name}}/{{consumer_schema_name}}/dlt-meta-conf/silver_queries_consumer.json",
+      "silver_transformation_json_prod": "/Volumes/{{prod_catalog_name}}/{{consumer_schema_name}}/dlt-meta-conf/silver_queries_consumer.json"      
+  },
+  {
+      "data_flow_id": "0011",
+      "data_flow_group": "my_consumer",
+      "bronze_database_dev": "{{dev_catalog_name}}.{{consumer_schema_name}}",
+      "bronze_database_prod": "{{prod_catalog_name}}.{{consumer_schema_name}}",
+      "bronze_table": "consumer_bronze",
+      
+      "silver_database_dev": "{{dev_catalog_name}}.{{consumer_schema_name}}",
+      "silver_database_prod": "{{prod_catalog_name}}.{{consumer_schema_name}}",
+      "silver_table": "consumer_silver_sal_above_50K",
+      
+      "silver_transformation_json_dev": "/Volumes/{{dev_catalog_name}}/{{consumer_schema_name}}/dlt-meta-conf/silver_queries_consumer.json",
+      "silver_transformation_json_prod": "/Volumes/{{prod_catalog_name}}/{{consumer_schema_name}}/dlt-meta-conf/silver_queries_consumer.json"
+  }        
+]

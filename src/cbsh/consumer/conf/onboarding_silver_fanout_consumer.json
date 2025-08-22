@@ -1,0 +1,30 @@
+[
+  {
+      "data_flow_id": "0010",
+      "data_flow_group": "my_consumer",
+      "bronze_database_dev": "dltmeta_catalog_dev.default",
+      "bronze_database_prod": "dltmeta_catalog_prod.default",
+      "bronze_table": "consumer_bronze",
+      
+      "silver_database_dev": "dltmeta_catalog_dev.default",
+      "silver_database_prod": "dltmeta_catalog_prod.default",
+      "silver_table": "consumer_silver_sal_below_50K",
+      
+      "silver_transformation_json_dev": "/Volumes/dltmeta_catalog_dev/default/dlt-meta-conf/silver_queries_consumer.json",
+      "silver_transformation_json_prod": "/Volumes/dltmeta_catalog_prod/default/dlt-meta-conf/silver_queries_consumer.json"      
+  },
+  {
+      "data_flow_id": "0011",
+      "data_flow_group": "my_consumer",
+      "bronze_database_dev": "dltmeta_catalog_dev.default",
+      "bronze_database_prod": "dltmeta_catalog_prod.default",
+      "bronze_table": "consumer_bronze",
+      
+      "silver_database_dev": "dltmeta_catalog_dev.default",
+      "silver_database_prod": "dltmeta_catalog_prod.default",
+      "silver_table": "consumer_silver_sal_above_50K",
+      
+      "silver_transformation_json_dev": "/Volumes/dltmeta_catalog_dev/default/dlt-meta-conf/silver_queries_consumer.json",
+      "silver_transformation_json_prod": "/Volumes/dltmeta_catalog_prod/default/dlt-meta-conf/silver_queries_consumer.json"
+  }        
+]

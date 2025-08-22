@@ -1,0 +1,45 @@
+variables:
+  dev_catalog_name: 
+    description: The catalog name for the pipelines
+    type: string
+    default: dltmeta_catalog_dev
+  prod_catalog_name: 
+    description: The catalog name for the pipelines
+    type: string
+    default: dltmeta_catalog_prod
+  card_schema_name:
+    description: The schema name for the pipelines
+    type: string
+    default: default
+  apidb_schema_name:
+    description: The schema name for the API database
+    type: string
+    default: default
+  consumer_schema_name:
+    description: The consumer schema name for the pipelines
+    type: string
+    default: default
+  photon_enabled:
+    description: Whether Photon is enabled for the pipelines
+    type: bool
+    default: true
+  serverless_enabled:
+    description: Whether serverless mode is enabled for the pipelines
+    type: bool
+    default: true
+  version:
+    description: The version of the data flow specification
+    type: string
+    default: "v1"
+  uc_enabled:
+    description: Whether Unity Catalog is enabled for the pipelines
+    type: bool
+    default: true
+  dev_development_enabled:
+    description: Whether development mode is enabled for the pipelines
+    type: bool
+    default: true
+  prod_development_enabled:
+    description: Whether production development mode is enabled for the pipelines
+    type: bool
+    default: false

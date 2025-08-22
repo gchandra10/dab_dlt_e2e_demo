@@ -1,0 +1,57 @@
+# This is a Databricks asset bundle definition for dab_dlt_e2e_demo.
+# See https://docs.databricks.com/dev-tools/bundles/index.html for documentation.
+bundle:
+  name: dab_dlt_e2e_demo
+  uuid: 4c50b24f-7a8e-4d8a-9072-3c5af5b5534c
+
+include:
+  - resources/*.yml
+  - src/cbsh/consumer/conf/*.yml
+  - src/cbsh/common/conf/*.yml
+
+sync:
+  exclude:
+    - .gitignore
+    - .DS_Store
+    - .vscode
+    - bundle_config_schema.json
+    - .venv/
+    - resources/data/*.csv
+    - resources/.gitkeep
+
+targets:
+  dev:
+    # The default target uses 'mode: development' to create a development copy.
+    # - Deployed resources get prefixed with '[dev my_user_name]'
+    # - Any job schedules and triggers are paused by default.
+    # See also https://docs.databricks.com/dev-tools/bundles/deployment-modes.html.
+    mode: development
+    default: true
+    workspace:
+      host: https://adb-984752964297111.11.azuredatabricks.net/
+    
+
+  stg:
+    mode: staging
+    #SET DATABRICKS_HOST=<your-databricks-workspace-url>
+    workspace:
+      root_path: /Workspace/Shared/${bundle.name}/.bundle/${bundle.target}
+    default: false
+    permissions:
+      # group name is for DEMO purposes only.
+      - group_name: users
+        level: CAN_MANAGE
+      # - user_name: service_principal_id
+      #   level: CAN_MANAGE
+
+  prod:
+    mode: production
+    #SET DATABRICKS_HOST=<your-databricks-workspace-url>
+    workspace:
+      root_path: /Workspace/Shared/${bundle.name}/.bundle/${bundle.target}
+      # Remember to set the correct group name for production deployments.
+    permissions:
+      - group_name: users
+        level: CAN_MANAGE
+      # - user_name: service_principal_id
+      #   level: CAN_MANAGE

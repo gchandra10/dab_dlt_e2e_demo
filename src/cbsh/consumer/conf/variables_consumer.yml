@@ -1,0 +1,25 @@
+variables:
+  bronze_dataflowspecTable:
+    description: The table name for the bronze data flow specification
+    type: string
+    default: bronze_dataflowspec_consumer
+  silver_dataflowspecTable:
+    description: The table name for the silver data flow specification
+    type: string
+    default: silver_dataflowspec_consumer
+  author:
+    description: The author of the import
+    type: string
+    default: Engineer1
+  consumer_onboarding_file_path:
+    description: The path to the onboarding file for consumer
+    type: string
+    default: "/Volumes/${var.${bundle.target}_catalog_name}/${var.consumer_schema_name}/dlt-meta-conf/onboarding_bronze_silver_consumer.json"
+  consumer_fanout_onboarding_file_path:
+    description: The path to the onboarding file for consumer
+    type: string
+    default: "/Volumes/${var.${bundle.target}_catalog_name}/${var.consumer_schema_name}/dlt-meta-conf/onboarding_silver_fanout_consumer.json"
+  dummy_param:
+    description: A dummy parameter for testing purposes
+    type: string
+    default: "Example Consumer"
